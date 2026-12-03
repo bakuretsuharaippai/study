@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>試験対策ノート</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="tab-import" class="tab">
+      <h1>資料登録</h1>
+      <p class="note">STEP 1：文字の読み取り</p>
+
+      <!-- capture属性を付けないことで、カメラと写真ライブラリの両方を選べる -->
+      <label class="button">画像を撮る・選ぶ
+        <input id="imageInput" type="file" accept="image/*" multiple hidden>
+      </label>
+      <label class="button secondary">PDFを選ぶ
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+      </label>
+
+      <div id="progressArea" hidden>
+        <p id="status" role="status"></p>
+        <progress id="progress" max="1" value="0"></progress>
+      </div>
+      <p id="error" role="alert" hidden></p>
+
+      <div id="results"></div>
+    </section>
+
+    <section id="tab-solve" class="tab" hidden>
+      <h1>問題を解く</h1>
+      <p>STEP 4・5で追加します。</p>
+    </section>
+
+    <section id="tab-db" class="tab" hidden>
+      <h1>問題データベース</h1>
+      <p>STEP 3で追加します。</p>
+    </section>
+  </main>
+
+  <nav>
+    <button type="button" data-tab="tab-import" class="active">資料登録</button>
+    <button type="button" data-tab="tab-solve">問題を解く</button>
+    <button type="button" data-tab="tab-db">問題データベース</button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
